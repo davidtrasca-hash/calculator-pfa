@@ -3,124 +3,155 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Calculator salariu net din brut 2026 (și din net în brut) | CAS, CASS, impozit</title>
-  <meta name="description" content="Calculează salariul net din brut sau brutul din net, cu regulile din iulie-decembrie 2026: CAS, CASS, impozit, deducere personală și costul angajatorului. Gratuit.">
+  <title>Calculator taxe PFA 2026: sistem real vs normă de venit | CAS, CASS, impozit, TVA</title>
+  <meta name="description" content="Calculează taxele PFA 2026 și compară sistemul real cu norma de venit. Include salariați, pensionari, CAS opțional, alertă TVA și rezultate lunare. Gratuit.">
   <style>
     body { font-family: sans-serif; max-width: 720px; margin: 20px auto; padding: 0 16px; line-height: 1.6; color: #111; }
     nav a { margin-right: 14px; }
-    input[type=number], select, button { width: 100%; padding: 12px; margin: 6px 0 14px; font-size: 18px; box-sizing: border-box; }
+    input[type=number], button { width: 100%; padding: 12px; margin: 6px 0 14px; font-size: 18px; box-sizing: border-box; }
     button { background: #0a6cff; color: white; border: 0; border-radius: 8px; }
-    .opt { display: block; margin: 8px 0 14px; }
+    button.sec { background: #e6ebf3; color: #111; }
+    small { color: #555; display: block; margin-top: -8px; margin-bottom: 14px; }
+    .opt { display: block; margin: 8px 0; }
     .opt input { margin-right: 8px; transform: scale(1.3); }
-    #rezultat { display: none; background: #f2f5fa; padding: 14px; border-radius: 8px; margin-top: 8px; }
-    table { border-collapse: collapse; width: 100%; margin: 8px 0; }
-    td, th { border-bottom: 1px solid #d8dee9; padding: 8px 4px; text-align: left; }
-    tr.net td { font-weight: bold; font-size: 1.1em; }
-    .nota { background: #fff6dd; padding: 10px; border-radius: 8px; margin-top: 10px; }
+    #rezultat { display: none; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { background: #f2f5fa; padding: 14px; border-radius: 8px; }
+    .card.best { outline: 3px solid #1a9c4b; }
+    .card table { margin: 6px 0; font-size: 15px; }
+    .card td, .card th { border: 0; border-bottom: 1px solid #d8dee9; padding: 6px 4px; }
+    .verdict { background: #e8f6ee; padding: 12px; border-radius: 8px; margin-top: 12px; }
+    .tva { padding: 12px; border-radius: 8px; margin-top: 12px; }
+    .tva.rosu { background: #fde8e8; }
+    .tva.galben { background: #fff6dd; }
+    .tva.verde { background: #eef3fa; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    td, th { border: 1px solid #ccc; padding: 8px; text-align: left; }
     .avertisment { font-size: 14px; color: #555; border-top: 1px solid #ddd; margin-top: 32px; padding-top: 12px; }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    @media print { button, .opt, input, label, small, .faq, nav { display: none; } .grid { grid-template-columns: 1fr 1fr; } }
   </style>
 </head>
 <body>
-  <nav><a href="index.html">Calculator PFA</a> <a href="salariu.html"><b>Salariu brut-net</b></a></nav>
-  <h1>Calculator salariu net din brut 2026</h1>
-  <p>Află cât primești în mână din salariul brut, sau ce brut ai nevoie ca să primești un anumit net.</p>
+  <nav><a href="index.html"><b>Calculator PFA</b></a> &nbsp; <a href="salariu.html">Salariu brut-net</a></nav>
+  <h1>Calculator taxe PFA 2026</h1>
+  <p>Compară sistemul real cu norma de venit și vezi cât îți rămâne, pe an și pe lună.</p>
 
-  <label>Ce vrei să calculezi?</label>
-  <select id="mod">
-    <option value="bn">Din brut în net</option>
-    <option value="nb">Din net în brut</option>
-  </select>
+  <label>Venituri anuale (lei)</label>
+  <input type="number" id="venit" placeholder="ex: 120000">
 
-  <label id="eticheta">Salariu brut lunar (lei)</label>
-  <input type="number" id="suma" placeholder="ex: 6000">
+  <label>Cheltuieli reale ale activității (lei)</label>
+  <input type="number" id="cheltuieli" placeholder="ex: 20000">
 
-  <label class="opt"><input type="checkbox" id="baza" checked>Este locul meu de muncă de bază (se aplică deducerea personală)</label>
+  <label>Norma anuală de venit (lei), opțional</label>
+  <input type="number" id="norma" placeholder="ex: 40000">
+  <small>O găsești la ANAF, după codul CAEN și județ. Introdu norma ajustată, dacă se aplică. Lasă gol pentru doar sistemul real.</small>
+
+  <label class="opt"><input type="checkbox" id="salariat">Sunt și angajat (am salariu)</label>
+  <label class="opt"><input type="checkbox" id="pensionar">Sunt pensionar</label>
+  <label class="opt"><input type="checkbox" id="casopt">Plătesc CAS opțional (dacă venitul e sub 48.600 lei)</label>
 
   <button onclick="calculeaza()">Calculează</button>
 
   <div id="rezultat"></div>
+  <button class="sec" id="btnprint" style="display:none" onclick="window.print()">Salvează / imprimă rezultatul (PDF)</button>
 
-  <h2>Cum se calculează salariul net din brut</h2>
-  <p>Din salariul brut se rețin <b>CAS</b> (25%, pensie), <b>CASS</b> (10%, sănătate) și <b>impozit pe venit</b> (10%, calculat după scăderea contribuțiilor și a deducerii personale). Angajatorul plătește în plus <b>CAM</b>, 2,25% din brut, care nu se scade din salariul tău.</p>
-  <p>Salariul minim brut este <b>4.325 lei</b> din 1 iulie 2026. Între iulie și decembrie 2026, la salariul minim, <b>200 lei</b> din brut nu intră în baza CAS, CASS și impozit, dacă ai normă întreagă la locul de muncă de bază și brutul nu depășește 4.600 lei. Deducerea personală se acordă la brut de cel mult 6.325 lei.</p>
+  <h2>Cum se calculează taxele unui PFA în 2026</h2>
+  <p>Un PFA plătește <b>impozit pe venit</b>, <b>CAS</b> (pensie) și <b>CASS</b> (sănătate). În <b>sistem real</b>, totul pornește de la venitul net (încasări minus cheltuieli documentate). La <b>norma de venit</b>, pornește de la norma stabilită de ANAF, indiferent cât câștigi.</p>
+  <p>Pragurile folosesc salariul minim de la 1 ianuarie 2026, <b>4.050 lei</b>. Creșterea la 4.325 lei din iulie nu le schimbă pentru veniturile din 2026.</p>
 
+  <table>
+    <tr><th>Contribuție</th><th>Cotă</th><th>Cum se aplică</th></tr>
+    <tr><td>Impozit</td><td>10%</td><td>Sistem real: din venitul net, după CAS și CASS. Normă: din norma anuală, fără să scazi CAS/CASS</td></tr>
+    <tr><td>CAS</td><td>25%</td><td>De la 12 salarii minime (48.600 lei). Baza: 48.600 lei (CAS 12.150) sau, de la 24 de salarii (97.200 lei), CAS 24.300. Pensionarii nu o datorează</td></tr>
+    <tr><td>CASS</td><td>10%</td><td>Bază între 24.300 lei (6 salarii) și 291.600 lei (72 de salarii). Cei cu salariu o plătesc la venitul real, fără minim</td></tr>
+  </table>
+
+  <div class="faq">
   <h2>Întrebări frecvente</h2>
-  <h3>Cât este salariul net la salariul minim?</h3>
-  <p>La 4.325 lei brut, cu suma neimpozabilă de 200 lei și deducerea personală de bază, netul este de aproximativ 2.700 lei.</p>
-  <h3>Ce este CAM?</h3>
-  <p>Contribuția asiguratorie pentru muncă, 2,25% din brut, plătită de angajator. Nu se scade din salariul net, dar face parte din costul total al angajatului.</p>
-  <h3>Calculatorul include copii sau persoane în întreținere?</h3>
-  <p>Nu. Deducerile suplimentare (copii, persoane în întreținere, salariați sub 26 de ani) pot crește netul cu câteva zeci de lei. Verifică la angajator.</p>
+  <h3>Când se plătesc taxele PFA?</h3>
+  <p>Veniturile din 2026 se declară prin Declarația Unică (D212), iar sumele se plătesc până la 25 mai 2027.</p>
+  <h3>De la ce sumă devin plătitor de TVA?</h3>
+  <p>Dacă cifra de afaceri depășește 395.000 lei pe an, trebuie să ceri înregistrarea în scopuri de TVA cel târziu la data depășirii.</p>
+  <h3>Pot alege oricând norma de venit?</h3>
+  <p>Nu. Doar anumite activități sunt eligibile, iar profesiile liberale sunt excluse. Opțiunea pentru sistem real este obligatorie 2 ani fiscali consecutivi.</p>
+  <h3>Ce nu include calculatorul?</h3>
+  <p>Ajustarea automată a normei, pierderile fiscale reportate, alte venituri (chirii, dividende) și cazurile speciale. Cere sfatul unui contabil pentru acestea.</p>
+  </div>
 
-  <p class="avertisment">Calcul orientativ, pentru perioada iulie-decembrie 2026. Deducerea personală este estimată, deci rezultatul poate diferi cu 10-15 lei față de statul de plată. Din ianuarie 2027 regulile se pot schimba. Verifică datele la angajator sau pe site-ul ANAF.</p>
+  <p class="avertisment">Rezultatele sunt orientative și nu înlocuiesc consultanța unui contabil. Pentru cei cu salariu, calculul presupune că ai avut venituri salariale de cel puțin 24.300 lei. Verifică datele pe site-ul ANAF.</p>
 
   <script>
-    const SMIN = 4325, NEIMP = 200, PLAF_NEIMP = 4600;
-    const DED_BAZA = 0.20 * SMIN;      // 865 lei
-    const PLAF_DED = SMIN + 2000;      // 6.325 lei
+    const SM = 4050;
+    const PRAG_TVA = 395000;
     const f = n => Math.round(n).toLocaleString("ro-RO") + " lei";
 
-    function calcNet(brut, locBaza) {
-      const neimp = (locBaza && brut >= SMIN && brut <= PLAF_NEIMP) ? NEIMP : 0;
-      const baza = brut - neimp;
-      const cas = 0.25 * baza;
-      const cass = 0.10 * baza;
-      let ded = 0;
-      if (locBaza) {
-        if (brut <= SMIN) ded = DED_BAZA;
-        else if (brut <= PLAF_DED) ded = DED_BAZA * (1 - (brut - SMIN) / 2000);
-      }
-      const imp = Math.max(0, 0.10 * (baza - cas - cass - ded));
-      const net = brut - cas - cass - imp;
-      const cam = 0.0225 * brut;
-      return { brut, neimp, cas, cass, ded, imp, net, cam, cost: brut + cam };
+    function casF(baza, pensionar, optional) {
+      if (pensionar) return 0;
+      if (baza >= 24 * SM) return 0.25 * 24 * SM;
+      if (baza >= 12 * SM) return 0.25 * 12 * SM;
+      if (optional && baza > 0) return 0.25 * 12 * SM;
+      return 0;
     }
-
-    document.getElementById("mod").addEventListener("change", function () {
-      document.getElementById("eticheta").textContent =
-        this.value === "bn" ? "Salariu brut lunar (lei)" : "Salariu net dorit lunar (lei)";
-    });
-
-    function rand(e, v, bold) {
-      return "<tr" + (bold ? ' class="net"' : "") + "><td>" + e + "</td><td>" + f(v) + "</td><td>" + f(v * 12) + "</td></tr>";
+    function cassF(baza, salariat) {
+      if (baza <= 0) return 0;
+      const b = Math.min(baza, 72 * SM);
+      return 0.10 * (salariat ? b : Math.max(b, 6 * SM));
+    }
+    function rand(eticheta, val) {
+      return "<tr><td>" + eticheta + "</td><td>" + f(val) + "</td><td>" + f(val / 12) + "</td></tr>";
+    }
+    function card(titlu, baza, cas, cass, imp, ramas, best) {
+      return '<div class="card' + (best ? ' best' : '') + '"><h3>' + titlu + (best ? ' ✓' : '') + '</h3>' +
+        '<table><tr><th></th><th>Pe an</th><th>Pe lună</th></tr>' +
+        rand("Bază calcul", baza) + rand("CAS", cas) + rand("CASS", cass) +
+        rand("Impozit", imp) + rand("Îți rămân", ramas) + '</table></div>';
     }
 
     function calculeaza() {
-      const mod = document.getElementById("mod").value;
-      const suma = Number(document.getElementById("suma").value) || 0;
-      const locBaza = document.getElementById("baza").checked;
-      let r, nota = "";
+      const venit = Number(document.getElementById("venit").value) || 0;
+      const chelt = Number(document.getElementById("cheltuieli").value) || 0;
+      const norma = Number(document.getElementById("norma").value) || 0;
+      const salariat = document.getElementById("salariat").checked;
+      const pensionar = document.getElementById("pensionar").checked;
+      const optional = document.getElementById("casopt").checked;
 
-      if (mod === "bn") {
-        r = calcNet(suma, locBaza);
-        if (suma > 0 && suma < SMIN) nota = "Brutul introdus este sub salariul minim brut de 4.325 lei.";
+      const net = venit - chelt;
+      const cR = casF(net, pensionar, optional), sR = cassF(net, salariat);
+      const impR = 0.10 * Math.max(0, net - cR - sR);
+      const ramasR = venit - chelt - cR - sR - impR;
+
+      let html = "", verdict = "";
+
+      if (norma > 0) {
+        const cN = casF(norma, pensionar, optional), sN = cassF(norma, salariat);
+        const impN = 0.10 * norma;
+        const ramasN = venit - chelt - cN - sN - impN;
+        const bestR = ramasR >= ramasN;
+        html = '<div class="grid">' +
+          card("Sistem real", net, cR, sR, impR, ramasR, bestR) +
+          card("Normă de venit", norma, cN, sN, impN, ramasN, !bestR) + '</div>';
+        verdict = '<div class="verdict">Pe cifrele tale, <b>' + (bestR ? "sistemul real" : "norma de venit") +
+          '</b> te avantajează cu aproximativ <b>' + f(Math.abs(ramasR - ramasN)) + '</b> pe an.</div>';
       } else {
-        let best = null, diff = Infinity;
-        for (let b = 1000; b <= suma * 3 + 2000; b++) {
-          const c = calcNet(b, locBaza);
-          const d = Math.abs(c.net - suma);
-          if (d < diff - 0.001) { diff = d; best = c; }
-        }
-        r = best;
-        if (r && r.brut < SMIN) nota = "Brutul rezultat este sub salariul minim brut de 4.325 lei.";
+        html = card("Sistem real", net, cR, sR, impR, ramasR, false);
       }
-      if (!r || suma <= 0) return;
 
-      const el = document.getElementById("rezultat");
-      el.style.display = "block";
-      el.innerHTML =
-        "<table><tr><th></th><th>Pe lună</th><th>Pe an (×12)</th></tr>" +
-        rand("Salariu brut", r.brut) +
-        (r.neimp ? rand("Sumă neimpozabilă (inclusă în brut)", r.neimp) : "") +
-        rand("CAS (pensie)", r.cas) +
-        rand("CASS (sănătate)", r.cass) +
-        rand("Deducere personală (estimare)", r.ded) +
-        rand("Impozit pe venit", r.imp) +
-        rand("Salariu net", r.net, true) +
-        rand("CAM plătit de angajator", r.cam) +
-        rand("Cost total angajator", r.cost) +
-        "</table>" +
-        (nota ? '<div class="nota">' + nota + "</div>" : "");
+      let tva;
+      if (venit >= PRAG_TVA) {
+        tva = '<div class="tva rosu"><b>Atenție TVA:</b> ai depășit plafonul de ' + f(PRAG_TVA) +
+          '. Trebuie să ceri înregistrarea în scopuri de TVA cel târziu la data depășirii.</div>';
+      } else if (venit >= 0.8 * PRAG_TVA) {
+        tva = '<div class="tva galben"><b>Te apropii de plafonul TVA</b> de ' + f(PRAG_TVA) +
+          '. Urmărește cifra de afaceri lună de lună.</div>';
+      } else {
+        tva = '<div class="tva verde">Ești sub plafonul de scutire TVA de ' + f(PRAG_TVA) + '.</div>';
+      }
+
+      const r = document.getElementById("rezultat");
+      r.style.display = "block";
+      r.innerHTML = html + verdict + tva;
+      document.getElementById("btnprint").style.display = "block";
     }
   </script>
 </body>
