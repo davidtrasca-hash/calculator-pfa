@@ -3,16 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Calculator taxe PFA 2026</title>
+  <title>Calculator taxe PFA 2026: CAS, CASS și impozit | Cât îți rămâne</title>
+  <meta name="description" content="Calculează gratuit taxele PFA în sistem real pentru 2026: CAS, CASS și impozit pe venit. Vezi cât plătești și cât îți rămâne, cu pragurile actualizate.">
   <style>
-    body { font-family: sans-serif; max-width: 480px; margin: 20px auto; padding: 0 16px; }
+    body { font-family: sans-serif; max-width: 640px; margin: 20px auto; padding: 0 16px; line-height: 1.6; color: #111; }
     input, button { width: 100%; padding: 12px; margin: 6px 0 14px; font-size: 18px; box-sizing: border-box; }
     button { background: #0a6cff; color: white; border: 0; border-radius: 8px; }
-    #rezultat { background: #f2f5fa; padding: 16px; border-radius: 8px; display: none; color: #111; }
+    #rezultat { background: #f2f5fa; padding: 16px; border-radius: 8px; display: none; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    td, th { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    .avertisment { font-size: 14px; color: #555; border-top: 1px solid #ddd; margin-top: 32px; padding-top: 12px; }
   </style>
 </head>
 <body>
-  <h1>Calculator taxe PFA 2026</h1>
+  <h1>Calculator taxe PFA 2026 (sistem real)</h1>
+  <p>Află cât plătești ca PFA în 2026 și cât îți rămâne după CAS, CASS și impozit.</p>
 
   <label>Venituri anuale (lei)</label>
   <input type="number" id="venit" placeholder="ex: 120000">
@@ -24,6 +29,33 @@
 
   <div id="rezultat"></div>
 
+  <h2>Cum se calculează taxele unui PFA în 2026</h2>
+  <p>Un PFA în sistem real plătește trei lucruri: <b>impozit pe venit</b>, <b>CAS</b> (contribuția la pensie) și <b>CASS</b> (contribuția la sănătate). Toate pornesc de la <b>venitul net</b>, adică încasările minus cheltuielile deductibile documentate.</p>
+  <p>Pragurile se calculează din salariul minim brut de la 1 ianuarie 2026, respectiv <b>4.050 lei</b>. Creșterea salariului minim la 4.325 lei din iulie 2026 nu modifică pragurile pentru veniturile din 2026.</p>
+
+  <table>
+    <tr><th>Contribuție</th><th>Cotă</th><th>Cum se aplică</th></tr>
+    <tr><td>Impozit pe venit</td><td>10%</td><td>Din venitul net, după scăderea CAS și CASS</td></tr>
+    <tr><td>CAS (pensie)</td><td>25%</td><td>Doar de la 12 salarii minime (48.600 lei) venit net. Baza este 48.600 lei (CAS 12.150 lei) sau 97.200 lei (CAS 24.300 lei), de la 24 de salarii minime</td></tr>
+    <tr><td>CASS (sănătate)</td><td>10%</td><td>Din venitul net, cu minim 24.300 lei (6 salarii) și maxim 291.600 lei (72 de salarii)</td></tr>
+  </table>
+
+  <h2>Întrebări frecvente</h2>
+
+  <h3>Cât plătește un PFA cu venit net de 40.000 lei?</h3>
+  <p>Sub 48.600 lei nu se datorează CAS. CASS este 10% din 40.000, adică 4.000 lei. Impozitul este 10% din (40.000 − 4.000) = 3.600 lei. Rămân 32.400 lei.</p>
+
+  <h3>Când se plătesc taxele PFA?</h3>
+  <p>Veniturile din 2026 se declară prin Declarația Unică (D212), iar sumele se plătesc până la 25 mai 2027, conform termenului general în vigoare.</p>
+
+  <h3>Sunt CAS și CASS deductibile?</h3>
+  <p>Da, în sistem real se scad din venitul net înainte de calculul impozitului. Calculatorul de mai sus face asta automat.</p>
+
+  <h3>Ce nu include acest calculator?</h3>
+  <p>Norma de venit, situația celor care au și salariu sau alte venituri și TVA. Pentru aceste cazuri, cere sfatul unui contabil.</p>
+
+  <p class="avertisment">Calculatorul oferă rezultate orientative, pe baza regulilor fiscale pentru veniturile din 2026, și nu înlocuiește consultanța unui contabil sau a unui specialist fiscal. Verifică întotdeauna datele pe site-ul ANAF.</p>
+
   <script>
     const SALARIU_MIN = 4050;
 
@@ -32,19 +64,16 @@
       const cheltuieli = Number(document.getElementById("cheltuieli").value) || 0;
       const net = venit - cheltuieli;
 
-      // CAS (pensie): 25% din baza, doar de la 12 salarii minime
       let cas = 0;
       if (net >= 24 * SALARIU_MIN) cas = 0.25 * 24 * SALARIU_MIN;
       else if (net >= 12 * SALARIU_MIN) cas = 0.25 * 12 * SALARIU_MIN;
 
-      // CASS (sănătate): 10%, baza între 6 și 72 de salarii minime
       let cass = 0;
       if (net > 0) {
         const baza = Math.min(Math.max(net, 6 * SALARIU_MIN), 72 * SALARIU_MIN);
         cass = 0.10 * baza;
       }
 
-      // Impozit: 10% din venitul net minus CAS și CASS
       const impozit = 0.10 * Math.max(0, net - cas - cass);
       const ramas = net - cas - cass - impozit;
 
