@@ -3,89 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Calculator taxe PFA 2026: CAS, CASS și impozit | Cât îți rămâne</title>
-  <meta name="description" content="Calculează gratuit taxele PFA în sistem real pentru 2026: CAS, CASS și impozit pe venit. Vezi cât plătești și cât îți rămâne, cu pragurile actualizate.">
+  <title>Calculator taxe PFA 2026: sistem real vs normă de venit | CAS, CASS, impozit</title>
+  <meta name="description" content="Calculează taxele PFA 2026 și compară sistemul real cu norma de venit: CAS, CASS, impozit și cât îți rămâne. Gratuit, cu pragurile actualizate.">
   <style>
-    body { font-family: sans-serif; max-width: 640px; margin: 20px auto; padding: 0 16px; line-height: 1.6; color: #111; }
+    body { font-family: sans-serif; max-width: 680px; margin: 20px auto; padding: 0 16px; line-height: 1.6; color: #111; }
     input, button { width: 100%; padding: 12px; margin: 6px 0 14px; font-size: 18px; box-sizing: border-box; }
     button { background: #0a6cff; color: white; border: 0; border-radius: 8px; }
-    #rezultat { background: #f2f5fa; padding: 16px; border-radius: 8px; display: none; }
+    small { color: #555; display: block; margin-top: -8px; margin-bottom: 14px; }
+    #rezultat { display: none; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { background: #f2f5fa; padding: 14px; border-radius: 8px; }
+    .card.best { outline: 3px solid #1a9c4b; }
+    .verdict { background: #e8f6ee; padding: 12px; border-radius: 8px; margin-top: 12px; }
     table { border-collapse: collapse; width: 100%; margin: 12px 0; }
     td, th { border: 1px solid #ccc; padding: 8px; text-align: left; }
     .avertisment { font-size: 14px; color: #555; border-top: 1px solid #ddd; margin-top: 32px; padding-top: 12px; }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <h1>Calculator taxe PFA 2026 (sistem real)</h1>
-  <p>Află cât plătești ca PFA în 2026 și cât îți rămâne după CAS, CASS și impozit.</p>
+  <h1>Calculator taxe PFA 2026</h1>
+  <p>Compară sistemul real cu norma de venit și vezi cât îți rămâne în fiecare variantă.</p>
 
   <label>Venituri anuale (lei)</label>
   <input type="number" id="venit" placeholder="ex: 120000">
 
-  <label>Cheltuieli deductibile (lei)</label>
+  <label>Cheltuieli reale ale activității (lei)</label>
   <input type="number" id="cheltuieli" placeholder="ex: 20000">
+
+  <label>Norma anuală de venit (lei), opțional</label>
+  <input type="number" id="norma" placeholder="ex: 40000">
+  <small>O găsești la ANAF, după codul CAEN și județ. Lasă gol dacă vrei doar sistemul real.</small>
 
   <button onclick="calculeaza()">Calculează</button>
 
   <div id="rezultat"></div>
 
   <h2>Cum se calculează taxele unui PFA în 2026</h2>
-  <p>Un PFA în sistem real plătește trei lucruri: <b>impozit pe venit</b>, <b>CAS</b> (contribuția la pensie) și <b>CASS</b> (contribuția la sănătate). Toate pornesc de la <b>venitul net</b>, adică încasările minus cheltuielile deductibile documentate.</p>
-  <p>Pragurile se calculează din salariul minim brut de la 1 ianuarie 2026, respectiv <b>4.050 lei</b>. Creșterea salariului minim la 4.325 lei din iulie 2026 nu modifică pragurile pentru veniturile din 2026.</p>
+  <p>Un PFA plătește <b>impozit pe venit</b>, <b>CAS</b> (pensie) și <b>CASS</b> (sănătate). În <b>sistem real</b>, totul pornește de la venitul net (încasări minus cheltuieli documentate). La <b>norma de venit</b>, totul pornește de la norma stabilită de ANAF, indiferent cât câștigi de fapt.</p>
+  <p>Pragurile folosesc salariul minim de la 1 ianuarie 2026, <b>4.050 lei</b>. Creșterea la 4.325 lei din iulie nu le schimbă pentru veniturile din 2026.</p>
 
   <table>
     <tr><th>Contribuție</th><th>Cotă</th><th>Cum se aplică</th></tr>
-    <tr><td>Impozit pe venit</td><td>10%</td><td>Din venitul net, după scăderea CAS și CASS</td></tr>
-    <tr><td>CAS (pensie)</td><td>25%</td><td>Doar de la 12 salarii minime (48.600 lei) venit net. Baza este 48.600 lei (CAS 12.150 lei) sau 97.200 lei (CAS 24.300 lei), de la 24 de salarii minime</td></tr>
-    <tr><td>CASS (sănătate)</td><td>10%</td><td>Din venitul net, cu minim 24.300 lei (6 salarii) și maxim 291.600 lei (72 de salarii)</td></tr>
+    <tr><td>Impozit</td><td>10%</td><td>Sistem real: din venitul net, după CAS și CASS. Normă: din norma anuală</td></tr>
+    <tr><td>CAS</td><td>25%</td><td>De la 12 salarii minime (48.600 lei). Baza: 48.600 lei (CAS 12.150) sau, de la 24 de salarii (97.200 lei), CAS 24.300</td></tr>
+    <tr><td>CASS</td><td>10%</td><td>Bază între 24.300 lei (6 salarii) și 291.600 lei (72 de salarii)</td></tr>
   </table>
 
+  <h2>Sistem real sau normă de venit?</h2>
+  <p>Norma câștigă de obicei când câștigi mult peste normă și ai puține cheltuieli. Sistemul real câștigă când ai cheltuieli mari sau venituri mici. Calculatorul le compară pe cifrele tale.</p>
+
   <h2>Întrebări frecvente</h2>
-
-  <h3>Cât plătește un PFA cu venit net de 40.000 lei?</h3>
-  <p>Sub 48.600 lei nu se datorează CAS. CASS este 10% din 40.000, adică 4.000 lei. Impozitul este 10% din (40.000 − 4.000) = 3.600 lei. Rămân 32.400 lei.</p>
-
   <h3>Când se plătesc taxele PFA?</h3>
-  <p>Veniturile din 2026 se declară prin Declarația Unică (D212), iar sumele se plătesc până la 25 mai 2027, conform termenului general în vigoare.</p>
+  <p>Veniturile din 2026 se declară prin Declarația Unică (D212), iar sumele se plătesc până la 25 mai 2027.</p>
+  <h3>Pot alege oricând norma de venit?</h3>
+  <p>Nu. Doar anumite activități sunt eligibile, iar profesiile liberale sunt excluse. Opțiunea pentru sistem real este obligatorie 2 ani fiscali consecutivi.</p>
+  <h3>Ce nu include calculatorul?</h3>
+  <p>Situația celor care au și salariu sau alte venituri, ajustările normei și TVA. Cere sfatul unui contabil pentru aceste cazuri.</p>
 
-  <h3>Sunt CAS și CASS deductibile?</h3>
-  <p>Da, în sistem real se scad din venitul net înainte de calculul impozitului. Calculatorul de mai sus face asta automat.</p>
-
-  <h3>Ce nu include acest calculator?</h3>
-  <p>Norma de venit, situația celor care au și salariu sau alte venituri și TVA. Pentru aceste cazuri, cere sfatul unui contabil.</p>
-
-  <p class="avertisment">Calculatorul oferă rezultate orientative, pe baza regulilor fiscale pentru veniturile din 2026, și nu înlocuiește consultanța unui contabil sau a unui specialist fiscal. Verifică întotdeauna datele pe site-ul ANAF.</p>
+  <p class="avertisment">Rezultatele sunt orientative și nu înlocuiesc consultanța unui contabil. Verifică datele pe site-ul ANAF.</p>
 
   <script>
-    const SALARIU_MIN = 4050;
+    const SM = 4050;
+
+    function cas(baza) {
+      if (baza >= 24 * SM) return 0.25 * 24 * SM;
+      if (baza >= 12 * SM) return 0.25 * 12 * SM;
+      return 0;
+    }
+    function cass(baza) {
+      if (baza <= 0) return 0;
+      return 0.10 * Math.min(Math.max(baza, 6 * SM), 72 * SM);
+    }
+    const f = n => Math.round(n).toLocaleString("ro-RO") + " lei";
+
+    function card(titlu, baza, impozit, c, s, ramas, best) {
+      return '<div class="card' + (best ? ' best' : '') + '"><h3>' + titlu + (best ? ' ✓' : '') + '</h3>' +
+        '<p>Bază de calcul: <b>' + f(baza) + '</b></p>' +
+        '<p>CAS: <b>' + f(c) + '</b></p>' +
+        '<p>CASS: <b>' + f(s) + '</b></p>' +
+        '<p>Impozit: <b>' + f(impozit) + '</b></p>' +
+        '<p>Îți rămân: <b>' + f(ramas) + '</b></p></div>';
+    }
 
     function calculeaza() {
       const venit = Number(document.getElementById("venit").value) || 0;
-      const cheltuieli = Number(document.getElementById("cheltuieli").value) || 0;
-      const net = venit - cheltuieli;
+      const chelt = Number(document.getElementById("cheltuieli").value) || 0;
+      const norma = Number(document.getElementById("norma").value) || 0;
 
-      let cas = 0;
-      if (net >= 24 * SALARIU_MIN) cas = 0.25 * 24 * SALARIU_MIN;
-      else if (net >= 12 * SALARIU_MIN) cas = 0.25 * 12 * SALARIU_MIN;
+      // Sistem real
+      const net = venit - chelt;
+      const cR = cas(net), sR = cass(net);
+      const impR = 0.10 * Math.max(0, net - cR - sR);
+      const ramasR = venit - chelt - cR - sR - impR;
 
-      let cass = 0;
-      if (net > 0) {
-        const baza = Math.min(Math.max(net, 6 * SALARIU_MIN), 72 * SALARIU_MIN);
-        cass = 0.10 * baza;
+      let html = "", verdict = "", bestR = true;
+
+      if (norma > 0) {
+        // Normă de venit
+        const cN = cas(norma), sN = cass(norma);
+        const impN = 0.10 * norma;
+        const ramasN = venit - chelt - cN - sN - impN;
+        bestR = ramasR >= ramasN;
+        const diff = Math.abs(ramasR - ramasN);
+        html = '<div class="grid">' +
+          card("Sistem real", net, impR, cR, sR, ramasR, bestR) +
+          card("Normă de venit", norma, impN, cN, sN, ramasN, !bestR) + '</div>';
+        verdict = '<div class="verdict">Pe cifrele tale, <b>' + (bestR ? "sistemul real" : "norma de venit") +
+          '</b> te avantajează cu aproximativ <b>' + f(diff) + '</b> pe an.</div>';
+      } else {
+        html = card("Sistem real", net, impR, cR, sR, ramasR, false);
       }
 
-      const impozit = 0.10 * Math.max(0, net - cas - cass);
-      const ramas = net - cas - cass - impozit;
-
-      const f = n => Math.round(n).toLocaleString("ro-RO") + " lei";
       const r = document.getElementById("rezultat");
       r.style.display = "block";
-      r.innerHTML =
-        "<p>Venit net: <b>" + f(net) + "</b></p>" +
-        "<p>CAS (pensie): <b>" + f(cas) + "</b></p>" +
-        "<p>CASS (sănătate): <b>" + f(cass) + "</b></p>" +
-        "<p>Impozit pe venit: <b>" + f(impozit) + "</b></p>" +
-        "<p>Îți rămân: <b>" + f(ramas) + "</b></p>";
+      r.innerHTML = html + verdict;
     }
   </script>
 </body>
