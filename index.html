@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator taxe PFA 2026</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 20px auto; padding: 0 16px; }
+    input, button { width: 100%; padding: 12px; margin: 6px 0 14px; font-size: 18px; box-sizing: border-box; }
+    button { background: #0a6cff; color: white; border: 0; border-radius: 8px; }
+    #rezultat { background: #f2f5fa; padding: 16px; border-radius: 8px; display: none; color: #111; }
+  </style>
+</head>
+<body>
+  <h1>Calculator taxe PFA 2026</h1>
+
+  <label>Venituri anuale (lei)</label>
+  <input type="number" id="venit" placeholder="ex: 120000">
+
+  <label>Cheltuieli deductibile (lei)</label>
+  <input type="number" id="cheltuieli" placeholder="ex: 20000">
+
+  <button onclick="calculeaza()">Calculează</button>
+
+  <div id="rezultat"></div>
+
+  <script>
+    const SALARIU_MIN = 4050;
+
+    function calculeaza() {
+      const venit = Number(document.getElementById("venit").value) || 0;
+      const cheltuieli = Number(document.getElementById("cheltuieli").value) || 0;
+      const net = venit - cheltuieli;
+
+      // CAS (pensie): 25% din baza, doar de la 12 salarii minime
+      let cas = 0;
+      if (net >= 24 * SALARIU_MIN) cas = 0.25 * 24 * SALARIU_MIN;
+      else if (net >= 12 * SALARIU_MIN) cas = 0.25 * 12 * SALARIU_MIN;
+
+      // CASS (sănătate): 10%, baza între 6 și 72 de salarii minime
+      let cass = 0;
+      if (net > 0) {
+        const baza = Math.min(Math.max(net, 6 * SALARIU_MIN), 72 * SALARIU_MIN);
+        cass = 0.10 * baza;
+      }
+
+      // Impozit: 10% din venitul net minus CAS și CASS
+      const impozit = 0.10 * Math.max(0, net - cas - cass);
+      const ramas = net - cas - cass - impozit;
+
+      const f = n => Math.round(n).toLocaleString("ro-RO") + " lei";
+      const r = document.getElementById("rezultat");
+      r.style.display = "block";
+      r.innerHTML =
+        "<p>Venit net: <b>" + f(net) + "</b></p>" +
+        "<p>CAS (pensie): <b>" + f(cas) + "</b></p>" +
+        "<p>CASS (sănătate): <b>" + f(cass) + "</b></p>" +
+        "<p>Impozit pe venit: <b>" + f(impozit) + "</b></p>" +
+        "<p>Îți rămân: <b>" + f(ramas) + "</b></p>";
+    }
+  </script>
+</body>
+</html>
